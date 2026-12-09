@@ -1,0 +1,100 @@
+
+@import "tailwindcss";
+@import "@fontsource/tajawal/400.css";
+@import "@fontsource/tajawal/500.css";
+@import "@fontsource/tajawal/700.css";
+
+@theme {
+  /* Brand Colors */
+  --color-primary: #430D6D;
+  --color-green: #C6A15B;
+
+  /* Background Colors */
+  --color-soft-green: #DCFCE7;
+  --color-soft-lavender: #F5EEFA;
+
+  /* Typography */
+  --font-tajawal: "Tajawal", sans-serif;
+
+  --color-black : black;
+  --color-white : white;
+}
+
+:root {
+  font-family: var(--font-tajawal);
+  direction: rtl;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-tajawal);
+  -webkit-font-smoothing: antialiased;
+  color: var(--color-white);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(100% - 40px, 1320px);
+  margin-inline: auto;
+}
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 28px, 1320px);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(100% - 24px, 1320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
