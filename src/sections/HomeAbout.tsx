@@ -87,16 +87,15 @@ export default function HomeAbout() {
       <div className="container mx-auto">
         <div
           dir="ltr"
-          className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16"
+          className="grid min-w-0 items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16"
         >
           {/* Image - Left */}
           <div
             dir="rtl"
-            className="relative mx-auto w-full max-w-[620px] lg:mx-0"
+            className="relative mx-auto w-full min-w-0 max-w-[620px] lg:mx-0"
           >
             <div className="relative pl-5 pb-8 sm:pl-9 sm:pb-10">
-
-              {/* Main image - unchanged */}
+              {/* Main image */}
               <div className="relative overflow-hidden rounded-tl-[110px] rounded-br-[110px] border border-primary/10 bg-soft-lavender p-2 sm:p-3">
                 <img
                   src={AboutBackground}
@@ -112,7 +111,7 @@ export default function HomeAbout() {
 
               <div className="absolute bottom-8 right-0 h-20 w-20 border-b border-r-2 border-[#C6A15B] sm:h-28 sm:w-28" />
 
-              {/* Refined image identity card */}
+              {/* Image identity card */}
               <div className="absolute -bottom-1 left-0 flex items-center gap-4 border border-primary/10 bg-white px-5 py-4 shadow-[0_12px_40px_rgba(67,13,109,0.10)] sm:px-6 sm:py-5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-primary text-[#C6A15B] sm:h-12 sm:w-12">
                   <FaQuoteRight className="text-lg" />
@@ -150,8 +149,7 @@ export default function HomeAbout() {
           </div>
 
           {/* Content - Right */}
-          <div dir="rtl" className="relative text-right">
-
+          <div dir="rtl" className="relative min-w-0 text-right">
             {/* Section label */}
             <div className="mb-6 flex items-center gap-3">
               <span className="h-px w-10 bg-[#C6A15B]" />

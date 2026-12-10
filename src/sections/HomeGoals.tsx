@@ -64,26 +64,26 @@ export default function HomeGoals() {
   const ActiveIcon = goals[activeGoal].icon;
 
   return (
-    <section className="overflow-hidden bg-soft-lavender py-20 md:py-28">
-      <div className="container">
+    <section className="w-full min-w-0 overflow-hidden bg-soft-lavender py-20 md:py-28">
+      <div className="container min-w-0">
         {/* Visual Header */}
-        <div className="relative min-h-[390px] overflow-hidden rounded-[28px] bg-primary md:min-h-[460px]">
+        <div className="relative min-h-[390px] w-full min-w-0 overflow-hidden rounded-[28px] bg-primary md:min-h-[460px]">
           <img
             src={GoalsImage}
             alt="رؤية وأهداف مؤسسة رواد الرقمية"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full max-w-full object-cover object-center"
           />
 
           <div className="absolute inset-0 bg-gradient-to-l from-primary/95 via-primary/75 to-primary/10" />
 
-          <div className="relative z-10 flex min-h-[390px] items-center px-7 py-12 md:min-h-[460px] md:px-16">
-            <div className="max-w-[620px] text-right">
-              <span className="mb-5 inline-flex items-center gap-3 text-sm font-bold tracking-[3px] text-[#C6A15B]">
-                <span className="h-px w-10 bg-[#C6A15B]" />
+          <div className="relative z-10 flex min-h-[390px] min-w-0 items-center px-5 py-12 sm:px-7 md:min-h-[460px] md:px-16">
+            <div className="w-full min-w-0 max-w-[620px] text-right">
+              <span className="mb-5 inline-flex max-w-full items-center gap-3 text-sm font-bold tracking-[3px] text-[#C6A15B]">
+                <span className="h-px w-10 shrink-0 bg-[#C6A15B]" />
                 رؤيتنا وطموحنا
               </span>
 
-              <h2 className="mb-6 text-4xl leading-tight font-bold text-white md:text-6xl">
+              <h2 className="mb-6 text-3xl leading-tight font-bold text-white sm:text-4xl md:text-6xl">
                 أهدافنا...
                 <br />
                 <span className="text-[#C6A15B]">
@@ -98,10 +98,10 @@ export default function HomeGoals() {
 
               <Link
                 to="/goals"
-                className="mt-8 inline-flex items-center gap-4 rounded-full bg-[#C6A15B] px-7 py-4 font-bold text-primary transition-all duration-300 hover:bg-white"
+                className="mt-8 inline-flex max-w-full items-center gap-4 rounded-full bg-[#C6A15B] px-6 py-4 font-bold text-primary transition-all duration-300 hover:bg-white sm:px-7"
               >
-                اكتشف أهدافنا
-                <FaArrowLeft />
+                <span>اكتشف أهدافنا</span>
+                <FaArrowLeft className="shrink-0" />
               </Link>
             </div>
           </div>
@@ -112,8 +112,8 @@ export default function HomeGoals() {
         </div>
 
         {/* Goals Selector */}
-        <div className="mt-16 grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div className="text-right">
+        <div className="mt-16 grid min-w-0 items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="min-w-0 text-right">
             <span className="text-sm font-bold tracking-widest text-[#C6A15B]">
               06 أهداف رئيسية
             </span>
@@ -129,24 +129,24 @@ export default function HomeGoals() {
               واضحة، والعمل إلى نتائج يلمسها عملاؤنا.
             </p>
 
-            <div className="mt-10 rounded-2xl border border-primary/10 bg-white p-6 md:p-8">
+            <div className="mt-10 min-w-0 rounded-2xl border border-primary/10 bg-white p-5 sm:p-6 md:p-8">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-sm font-bold text-primary/50">
                   الهدف المختار
                 </span>
-                <span className="text-3xl font-bold text-[#C6A15B]">
+                <span className="shrink-0 text-3xl font-bold text-[#C6A15B]">
                   {goals[activeGoal].number}
                 </span>
               </div>
 
               <div className="my-5 h-px bg-primary/10" />
 
-              <div className="flex items-center gap-4">
+              <div className="flex min-w-0 items-start gap-4">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-soft-lavender text-2xl text-primary">
                   <ActiveIcon />
                 </div>
 
-                <div>
+                <div className="min-w-0 flex-1">
                   <h4 className="text-xl font-bold text-primary">
                     {goals[activeGoal].title}
                   </h4>
@@ -158,7 +158,7 @@ export default function HomeGoals() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
             {goals.map((goal, index) => {
               const Icon = goal.icon;
               const isActive = activeGoal === index;
@@ -169,13 +169,13 @@ export default function HomeGoals() {
                   type="button"
                   onClick={() => setActiveGoal(index)}
                   aria-pressed={isActive}
-                  className={`group relative min-h-[175px] overflow-hidden rounded-2xl border p-6 text-right transition-all duration-300 ${
+                  className={`relative min-h-[175px] w-full min-w-0 overflow-hidden rounded-2xl border p-5 text-right transition-all duration-300 sm:p-6 ${
                     isActive
                       ? "border-primary bg-primary text-white shadow-xl shadow-primary/15"
                       : "border-primary/10 bg-white text-primary hover:-translate-y-1 hover:border-[#C6A15B]/60"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3">
                     <span
                       className={`text-3xl font-bold ${
                         isActive ? "text-[#C6A15B]" : "text-primary/15"
@@ -185,7 +185,7 @@ export default function HomeGoals() {
                     </span>
 
                     <span
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl text-xl transition-colors ${
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl transition-colors ${
                         isActive
                           ? "bg-[#C6A15B] text-primary"
                           : "bg-soft-lavender text-primary group-hover:bg-[#C6A15B] group-hover:text-primary"
@@ -195,13 +195,15 @@ export default function HomeGoals() {
                     </span>
                   </div>
 
-                  <h4 className="mt-7 text-lg font-bold">
+                  <h4 className="mt-7 break-words text-lg font-bold">
                     {goal.title}
                   </h4>
 
                   <div
-                    className={`mt-4 h-1 w-10 rounded-full transition-all duration-300 ${
-                      isActive ? "w-16 bg-[#C6A15B]" : "bg-primary/15"
+                    className={`mt-4 h-1 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-16 bg-[#C6A15B]"
+                        : "w-10 bg-primary/15"
                     }`}
                   />
                 </button>

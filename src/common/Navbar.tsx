@@ -20,16 +20,16 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-soft-lavender/95 backdrop-blur-md">
-      <nav className="container mx-auto flex min-h-[96px] items-center justify-between gap-6">
+      <nav className="container mx-auto flex min-h-[96px] min-w-0 items-center justify-between gap-2 sm:gap-4 lg:gap-6">
         <NavLink
           to="/"
           onClick={closeMenu}
-          className="flex shrink-0 items-center gap-3"
+          className="flex min-w-0 shrink items-center gap-2 sm:gap-3"
         >
           <img
             src={logo}
             alt="مؤسسة رواد الرقمية للدعاية والإعلان"
-            className="h-[76px] w-auto object-contain"
+            className="h-14 w-auto shrink-0 object-contain sm:h-[76px]"
           />
 
           <div className="flex flex-col gap-1">
