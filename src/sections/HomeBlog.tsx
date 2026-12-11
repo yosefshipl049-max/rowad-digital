@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 
 import BlogFeatured from "../assets/images/Collaborative Ruwad Digital Content Studio.png";
-import { articles } from "../data/blogArticles";
+import { articles } from "../DATA/blogArticles";
 
 export default function HomeBlog() {
   const featuredArticle = articles[0];
